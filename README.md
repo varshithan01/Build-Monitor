@@ -1,93 +1,66 @@
-# Build Monitor
-
-A lightweight dashboard for GitHub Actions. It displays the recent workflow run history, pass rate, average duration, and recent failures. Data refreshes automatically every 60 seconds.
-
-## Live Demo
-
-[Open Build Monitor](https://build-monitor-eij6.onrender.com)
-
 <div align="center">
 
-## Screenshots
+# 🚦 Build Monitor
 
-### Dashboard
+**Build health, at a glance.**
+
+[![CI](https://github.com/varshithan01/Build-Monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/varshithan01/Build-Monitor/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
+### [🔗 Live Demo](https://build-monitor-eij6.onrender.com)
+
 <img src="dashboard_01.png" alt="Dashboard" width="900">
-
-### Run history
-<img src="runs_02.png" alt="Run history" width="900">
-
-### Mobile view
-<img src="mobile_03.png" alt="Mobile view" width="300">
 
 </div>
 
+## ✨ Features
 
-## Requirements
+| Feature | What you get |
+|---|---|
+| 📈 Pass rate | Success percentage of completed runs |
+| ⏱️ Average duration | How long your builds take |
+| 📊 Run activity | One bar per run, click to open it on GitHub |
+| 🚨 Recent failures | Runs that need attention |
+| 🔄 Auto refresh | Updates every 60 seconds |
+| 📱 Responsive | Works on desktop and mobile |
 
-- Node.js 22 or newer and npm
-- Docker Desktop (optional, for the container setup)
-- A GitHub repository with Actions enabled
+## 🏗️ How it works
 
-## Configure
-
-Copy `.env.example` to `.env` and set the repository to monitor:
-
-```env
-GITHUB_OWNER=your-github-username
-GITHUB_REPO=your-repository
-GITHUB_TOKEN=
-PORT=4000
+```mermaid
+flowchart LR
+    A[React dashboard] -->|every 60s| B[Express API]
+    B -->|token stays on server| C[GitHub Actions API]
+    D[git push] --> E[CI workflow] --> C
 ```
 
-`GITHUB_TOKEN` is optional for public repositories. Use a fine-grained personal access token with read access to repository metadata and Actions for private repositories.
+## 📸 More views
 
-## Run locally
+<div align="center">
+<img src="runs_02.png" alt="Run history" width="900">
+<br><br>
+<img src="mobile_03.png" alt="Mobile view" width="300">
+</div>
 
-```powershell
-Copy-Item .env.example .env
-# Edit .env and set GITHUB_OWNER and GITHUB_REPO.
+## 🚀 Quick start
+
+Requires Node.js 22 or newer.
+
+```bash
+git clone https://github.com/varshithan01/Build-Monitor.git
+cd Build-Monitor
+cp .env.example .env   # set GITHUB_OWNER and GITHUB_REPO
 npm install
-npm run dev
+npm run dev            # http://localhost:5173
 ```
 
-Open [http://localhost:5173](http://localhost:5173). The Vite development server proxies API requests to Express on port 4000.
+**Docker:** `docker compose up --build`, then open http://localhost:4000
 
-To run the production build locally:
+**Tests:** `npm test`
 
-```powershell
-npm run build
-npm start
-```
+`GITHUB_TOKEN` is optional for public repositories. For private ones, use a fine-grained token with read-only Actions access.
 
-Then open [http://localhost:4000](http://localhost:4000).
+## 🗺️ Roadmap
 
-## Run with Docker Compose
-
-Create and edit `.env` as above, then:
-
-```powershell
-docker compose up --build
-```
-
-Open [http://localhost:4000](http://localhost:4000). Stop it with `Ctrl+C`, or run `docker compose down` in another terminal.
-
-## Tests
-
-```powershell
-npm test
-```
-
-## Push to GitHub
-
-Create an empty repository at `https://github.com/varshithan01/build-monitor` (do not initialize it with a README, license, or `.gitignore`), then run these commands from `D:\CICD`:
-
-```powershell
-git init
-git add .
-git commit -m "Build GitHub Actions monitor dashboard"
-git branch -M main
-git remote add origin https://github.com/varshithan01/build-monitor.git
-git push -u origin main
-```
-
-If this folder already has a Git remote, inspect it with `git remote -v` and update it with `git remote set-url origin https://github.com/varshithan01/build-monitor.git` instead of adding a second `origin`. GitHub authentication is handled by your configured Git credential manager or `gh` CLI.
+- Failure diagnosis: show the broken step and a suggested fix
