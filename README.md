@@ -6,16 +6,20 @@ A lightweight dashboard for GitHub Actions. It displays the recent workflow run 
 
 [Open Build Monitor](https://build-monitor-eij6.onrender.com)
 
+<div align="center">
+
 ## Screenshots
 
 ### Dashboard
-![Dashboard](dashboard_01.png)
+<img src="dashboard_01.png" alt="Dashboard" width="900">
 
 ### Run history
-![Run history](runs_02.png)
+<img src="runs_02.png" alt="Run history" width="900">
 
 ### Mobile view
 <img src="mobile_03.png" alt="Mobile view" width="300">
+
+</div>
 
 
 ## Requirements
