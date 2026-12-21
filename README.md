@@ -2,6 +2,22 @@
 
 A lightweight dashboard for GitHub Actions. It displays the recent workflow run history, pass rate, average duration, and recent failures. Data refreshes automatically every 60 seconds.
 
+## Live Demo
+
+[Open Build Monitor](https://build-monitor-eij6.onrender.com)
+
+## Screenshots
+
+### Dashboard
+![Dashboard](dashboard_01.png)
+
+### Run history
+![Run history](runs_02.png)
+
+### Mobile view
+<img src="mobile_03.png" alt="Mobile view" width="300">
+
+
 ## Requirements
 
 - Node.js 22 or newer and npm
