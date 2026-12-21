@@ -11,6 +11,8 @@
 
 ### [🔗 Live Demo](https://build-monitor-eij6.onrender.com)
 
+![Build Skyline](skyline.png)
+
 <img src="dashboard_01.png" alt="Dashboard" width="900">
 
 </div>
