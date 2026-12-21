@@ -166,3 +166,22 @@ h1 span { color: #7d8ba2; font-weight: 500; }
   .footer { gap: 12px; align-items: flex-start; line-height: 1.5; }
   .footer > span:last-child { text-align: right; }
 }
+
+/* Build skyline */
+.sky { position: relative; overflow: hidden; margin-bottom: 20px; padding: 28px 28px 0; border-radius: 18px; color: #fff; background: linear-gradient(#141b4d, #4b3f8f 70%, #c9709a); }
+.sky.cloudy { background: linear-gradient(#35415c, #66728c 70%, #a8a1a6); }
+.sky.storm { background: linear-gradient(#17151f, #3d2b45 70%, #8a3b4b); }
+.sky h2 { margin: 0; font-size: 24px; }
+.sky p { margin: 6px 0 0; opacity: .8; font-size: 13px; }
+.moon { position: absolute; top: 22px; right: 40px; width: 46px; height: 46px; border-radius: 50%; background: #ffe9b0; box-shadow: 0 0 32px #ffe9b0aa; }
+.storm .moon { opacity: .25; }
+.city { display: flex; align-items: flex-end; gap: 6px; height: 200px; margin-top: 16px; }
+.tower, .plot { flex: 1; max-width: 64px; min-width: 4px; border-radius: 4px 4px 0 0; }
+.plot { background: #0d1030; opacity: .35; }
+.tower { --light: #ffd972; background: radial-gradient(circle, var(--light) 2px, transparent 3px) 0 4px / 12px 14px, #0d1030; border-top: 4px solid #43d39e; }
+.tower.failure { --light: #ff6b70; border-top-color: #ff6b70; }
+.tower.neutral { --light: #7b8199; border-top-color: #7b8199; }
+.tower.running { --light: #8fb0ff; border-top-color: #8fb0ff; animation: build 1.4s ease-in-out infinite alternate; }
+.tower:hover, .tower:focus-visible { filter: brightness(1.5); outline: 2px solid #fff; }
+@keyframes build { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .tower.running { animation: none; } }

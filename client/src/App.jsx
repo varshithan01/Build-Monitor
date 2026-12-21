@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import Skyline from "./Skyline.jsx";
 
 const REFRESH_INTERVAL = 60_000;
 
@@ -191,6 +192,8 @@ export default function App() {
           </section>
         ) : (
           <>
+            <Skyline runs={runs} passRate={stats.passRate} />
+
             <section className="metrics-grid" aria-label="Build metrics">
               <MetricCard
                 label="PASS RATE"
