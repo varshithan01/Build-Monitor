@@ -1,0 +1,13 @@
+services:
+  build-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      GITHUB_OWNER: ${GITHUB_OWNER:?Set GITHUB_OWNER in .env}
+      GITHUB_REPO: ${GITHUB_REPO:?Set GITHUB_REPO in .env}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    restart: unless-stopped
